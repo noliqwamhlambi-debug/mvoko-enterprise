@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Register - Mvoko Mhlambi Farming Enterprise</title>
+    <link rel="icon" type="image/x-icon" href="images/logo.png">
+    <script src="https://kit.fontawesome.com/yourcode.js" crossorigin="anonymous"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f8f5; /* Light green background */
+        }
+        .container {
+            max-width: 450px;
+            margin: 50px auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        .container h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #008000; /* Green */
+            font-size: 1.8em;
+            border-bottom: 2px solid #ffa500; /* Orange */
+            padding-bottom: 10px;
+        }
+        .container form {
+            display: flex;
+            flex-direction: column;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        .form-group input:focus {
+            border-color: #008000; /* Green */
+            outline: none;
+        }
+        .phone-group {
+            display: flex;
+            align-items: center;
+        }
+        .phone-group img {
+            height: 20px;
+            margin-right: 10px;
+        }
+        .phone-group span {
+            background-color: #f4f4f4;
+            border: 1px solid #ccc;
+            padding: 10px;
+            border-radius: 5px 0 0 5px;
+            font-size: 16px;
+            color: #333;
+        }
+        .phone-group input {
+            border-radius: 0 5px 5px 0;
+            flex: 1;
+        }
+        .btn {
+            background-color: #ffa500; /* Orange */
+            color: #fff;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 18px;
+            transition: background-color 0.3s;
+        }
+        .btn:hover {
+            background-color: #e69500; /* Darker Orange */
+        }
+        .link {
+            text-align: center;
+            margin-top: 15px;
+        }
+        .link a {
+            color: #008000; /* Green */
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Register - Mvoko Mhlambi Farming Enterprise</h2>
+        <form action="register-handler.php" method="POST" onsubmit="return validatePhoneNumber();">
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+            </div>
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <div class="phone-group">
+                    <img src="images/SAflag.png" alt="South Africa Flag">
+                    <span>+27</span>
+                    <input 
+                        type="text" 
+                        id="phone" 
+                        name="phone" 
+                        placeholder="Enter last 9 digits" 
+                        maxlength="9" 
+                        pattern="\d{9}" 
+                        title="Phone number must be exactly 9 digits" 
+                        required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="id-number">ID Number <i class="fa-light fa-id-card"></i></label>
+                    <input 
+                    type="text" 
+                    id="id-number" 
+                    name="id-number" 
+                    placeholder="Enter your 13-digit South African ID number" 
+                    maxlength="13" 
+                    pattern="\d{13}" 
+                    title="ID number must be exactly 13 digits" 
+                    oninput="this.value = this.value.replace(/[^0-9]/g, '')" 
+                    required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Create a password" required>
+            </div>
+            <button type="submit" class="btn">Register</button>
+        </form>
+        <div class="link">
+            <p>Already have an account? <a href="login.html">Login here</a></p>
+        </div>
+    </div>
+    <script>
+        // Frontend validation to ensure phone number is 9 digits
+        function validatePhoneNumber() {
+            const phoneInput = document.getElementById("phone").value;
+            if (!/^\d{9}$/.test(phoneInput)) {
+                alert("Phone number must be exactly 9 digits.");
+                return false;
+            }
+            return true;
+        }
+    </script>
+</body>
+</html>
